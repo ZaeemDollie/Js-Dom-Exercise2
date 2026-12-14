@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Profile Card</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #eef2f7;
+      font-family: Arial, sans-serif;
+    }
+
+    #main {
+      width: 100%;
+      padding: 24px;
+    }
+
+    .profile-card {
+      width: min(360px, 100%);
+      margin: 0 auto;
+      padding: 32px 24px 24px;
+      text-align: center;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .profile-picture {
+      width: 160px;
+      height: 160px;
+      display: block;
+      margin: 0 auto 20px;
+      border: 4px solid #ffffff;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .name {
+      margin: 0 0 8px;
+    }
+
+    .bio {
+      margin: 0 0 6px;
+      color: #555555;
+    }
+
+    .id {
+      min-height: 20px;
+      margin: 0 0 20px;
+      color: #666666;
+      font-weight: bold;
+    }
+
+    .id.active {
+      color: #15803d;
+    }
+
+    .id.inactive {
+      color: #b91c1c;
+    }
+
+    .profile-card button {
+      width: 100%;
+      min-height: 42px;
+      margin: 6px 0;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .profile-card button:hover {
+      background: #1d4ed8;
+    }
+
+    .profile-card button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+  </style>
+</head>
+<body>
+  <main id="main">
+    <div class="profile-card">
+      <img src="Profile1.jpg" alt="Profile Picture" class="profile-picture">
+      <h2 class="name">Zaeem Dollie</h2>
+      <p class="bio">Software Developer</p>
+      <p id="profileBio">Passionate about coding and learning new technologies</p>
+      <p class="id active" aria-live="polite">Active</p>
+      <button id="update-name-btn">Update Name</button>
+      <button id="update-role-btn">Update Role</button>
+      <button id="toggle-status-btn" aria-pressed="true">Toggle Active Status</button>
+    </div>
+  </main>
+
+  <script>
+    const nameElement = document.querySelector('.name');
+    const roleElement = document.querySelector('.bio');
+    const statusElement = document.querySelector('.id');
+
+    document.getElementById('update-name-btn').addEventListener('click', () => {
+      const newName = prompt('Enter new name:');
+      if (newName) {
+        nameElement.textContent = newName;
+      }
+    });
+
+    document.getElementById('update-role-btn').addEventListener('click', () => {
+      const newRole = prompt('Enter new role:');
+      if (newRole) {
+        roleElement.textContent = newRole;
+      }
+    });
+
+    const statusButton = document.getElementById('toggle-status-btn');
+
+    statusButton.addEventListener('click', () => {
+      const isActive = statusElement.textContent === 'Active';
+
+      statusElement.textContent = isActive ? 'Inactive' : 'Active';
+      statusElement.classList.toggle('active', !isActive);
+      statusElement.classList.toggle('inactive', isActive);
+      statusButton.setAttribute('aria-pressed', String(!isActive));
+    });
+    
+  </script>
+</body>
+</html>
